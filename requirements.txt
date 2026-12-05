@@ -1,0 +1,13 @@
+numpy
+pandas
+scipy
+scikit-learn
+matplotlib
+joblib
+jupyter
+# service layer (written, not run in the build environment)
+fastapi
+uvicorn
+pydantic
+# optional: LSTM autoencoder (scripts/train_lstm_ae_torch.py, not run)
+# torch

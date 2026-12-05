@@ -1,0 +1,84 @@
+threshold: 4.297 | sqrt(chi2.ppf(0.999, 4)) on standardised sensors (label-free)
+online replay metrics: {"whole_day": {"tp": 202, "fp": 3, "fn": 0, "tn": 1595, "precision": 0.9854, "recall": 1.0, "f1": 0.9926, "fpr": 0.0019}, "test_split": {"tp": 32, "fp": 1, "fn": 0, "tn": 237, "precision": 0.9697, "recall": 1.0, "f1": 0.9846, "fpr": 0.0042}}
+kinds of anomalies raised: {'normal': 1595, 'point': 204, 'sustained_decrease': 1}
+scoring latency per reading (ms): {'mean': 0.012, 'p95': 0.016, 'p99': 0.03, 'max': 0.07, 'model_only_mean': 0.006}
+online vs offline score max |diff|: 0.0
+ cooldown_s  alerts_recorded  notifications_sent  suppressed
+          0              205                 205           0
+         60              205                 205           0
+        300              205                 142          63
+        900              205                  80         125
+[
+ {
+  "device": "M01",
+  "ts": "2024-07-01 08:01:00",
+  "severity": "critical",
+  "summary": "vibration high (+12.0 SD from normal), score 15.67 vs threshold 4.30"
+ },
+ {
+  "device": "M03",
+  "ts": "2024-07-01 08:02:00",
+  "severity": "critical",
+  "summary": "temperature high (+6.3 SD from normal), score 10.78 vs threshold 4.30"
+ },
+ {
+  "device": "M01",
+  "ts": "2024-07-01 08:04:00",
+  "severity": "critical",
+  "summary": "vibration high (+9.6 SD from normal), score 13.39 vs threshold 4.30"
+ },
+ {
+  "device": "M03",
+  "ts": "2024-07-01 08:06:00",
+  "severity": "critical",
+  "summary": "vibration high (+8.6 SD from normal), score 13.76 vs threshold 4.30"
+ }
+]
+severity: {'critical': 202, 'warning': 3}
+{
+ "db_false_alarm_rate": [
+  {
+   "day": "2024-07-01",
+   "false_alarm_rate": 0.014634146341463415
+  }
+ ],
+ "db_hourly_top": [
+  {
+   "device_id": "M01",
+   "hour": "2024-07-01 12",
+   "predictions": 60,
+   "anomalies": 12,
+   "anomaly_pct": 20.0
+  },
+  {
+   "device_id": "M01",
+   "hour": "2024-07-01 16",
+   "predictions": 60,
+   "anomalies": 12,
+   "anomaly_pct": 20.0
+  },
+  {
+   "device_id": "M02",
+   "hour": "2024-07-01 16",
+   "predictions": 60,
+   "anomalies": 10,
+   "anomaly_pct": 16.67
+  }
+ ],
+ "db_counts": {
+  "devices": 3,
+  "readings": 1800,
+  "predictions": 1800,
+  "alerts": 205,
+  "alert_actions": 205
+ }
+}
+rejected: 'vibration'=nan outside valid range [0.0, 20.0]
+rejected: 'temperature'=900.0 outside valid range [-40.0, 250.0]
+rejected: missing field 'current'
+                             model  mean_ms  p95_ms
+                       Mahalanobis    0.003   0.003
+                  Isolation Forest   13.928  15.146
+                     One-Class SVM    0.141   0.182
+          Autoencoder (per sample)    0.083   0.106
+Window AE (w=10, LSTM-AE stand-in)    0.083   0.118

@@ -1,0 +1,76 @@
+n test rows/faults: 270 32 | val: 270 39 | train: 1260 131
+
+=== A. main comparison (test, val-tuned F1 threshold) ===
+                                    model  n_fit  precision  recall     f1  f1_ci_lo  f1_ci_hi    fpr  fp  fn     ap  roc_auc  event_recall  mean_delay_min
+0                     Rule: |z| vibration   1129      1.000   1.000  1.000     1.000     1.000  0.000   0   0  1.000    1.000         1.000             0.0
+1                 Rule: max |z| 4 sensors   1129      1.000   1.000  1.000     1.000     1.000  0.000   0   0  1.000    1.000         1.000             0.0
+2                             Mahalanobis   1129      1.000   1.000  1.000     1.000     1.000  0.000   0   0  1.000    1.000         1.000             0.0
+3                     Mahalanobis + IMF_1   1129      1.000   1.000  1.000     1.000     1.000  0.000   0   0  1.000    1.000         1.000             0.0
+4                    Mahalanobis temporal    729      0.392   0.906  0.547     0.420     0.650  0.189  45   3  0.544    0.918         0.903             0.0
+5                        Isolation Forest   1129      1.000   1.000  1.000     1.000     1.000  0.000   0   0  1.000    1.000         1.000             0.0
+6                Isolation Forest + IMF_1   1129      1.000   1.000  1.000     1.000     1.000  0.000   0   0  1.000    1.000         1.000             0.0
+7             Isolation Forest + all IMFs   1129      1.000   1.000  1.000     1.000     1.000  0.000   0   0  1.000    1.000         1.000             0.0
+8               Isolation Forest temporal    729      1.000   1.000  1.000     1.000     1.000  0.000   0   0  1.000    1.000         1.000             0.0
+9                           One-Class SVM   1129      1.000   1.000  1.000     1.000     1.000  0.000   0   0  1.000    1.000         1.000             0.0
+10               Autoencoder (per sample)   1129      1.000   1.000  1.000     1.000     1.000  0.000   0   0  1.000    1.000         1.000             0.0
+11     Window AE (w=10, LSTM-AE stand-in)    421      0.262   0.688  0.379     0.257     0.487  0.261  62  10  0.280    0.769         0.677             0.0
+12    Window AE, newest-step error (w=10)    421      1.000   1.000  1.000     1.000     1.000  0.000   0   0  1.000    1.000         1.000             0.0
+13       Logistic Regression (supervised)   1260      1.000   1.000  1.000     1.000     1.000  0.000   0   0  1.000    1.000         1.000             0.0
+14             Random Forest (supervised)   1260      1.000   1.000  1.000     1.000     1.000  0.000   0   0  1.000    1.000         1.000             0.0
+15  Random Forest + all IMFs (supervised)   1260      1.000   1.000  1.000     1.000     1.000  0.000   0   0  1.000    1.000         1.000             0.0
+
+=== A2. label-free threshold (p99 of training-normal scores) ===
+                                    model  p99_precision  p99_recall  p99_f1  p99_fpr  p99_fp  p99_fn
+0                     Rule: |z| vibration          0.914         1.0   0.955    0.013       3       0
+1                 Rule: max |z| 4 sensors          0.941         1.0   0.970    0.008       2       0
+2                             Mahalanobis          0.970         1.0   0.985    0.004       1       0
+3                     Mahalanobis + IMF_1          0.914         1.0   0.955    0.013       3       0
+4                    Mahalanobis temporal          0.227         1.0   0.370    0.458     109       0
+5                        Isolation Forest          0.970         1.0   0.985    0.004       1       0
+6                Isolation Forest + IMF_1          0.914         1.0   0.955    0.013       3       0
+7             Isolation Forest + all IMFs          0.762         1.0   0.865    0.042      10       0
+8               Isolation Forest temporal          0.225         1.0   0.368    0.462     110       0
+9                           One-Class SVM          0.889         1.0   0.941    0.017       4       0
+10               Autoencoder (per sample)          0.970         1.0   0.985    0.004       1       0
+11     Window AE (w=10, LSTM-AE stand-in)          0.147         1.0   0.257    0.777     185       0
+12    Window AE, newest-step error (w=10)          0.842         1.0   0.914    0.025       6       0
+13       Logistic Regression (supervised)          0.970         1.0   0.985    0.004       1       0
+14             Random Forest (supervised)          0.970         1.0   0.985    0.004       1       0
+15  Random Forest + all IMFs (supervised)          0.941         1.0   0.970    0.008       2       0
+
+=== B. blocked CV (mean +- sd over 4 folds) ===
+                                        ap        roc_auc            f1        recall           fpr       
+                                      mean    std    mean    std   mean    std   mean    std   mean    std
+model                                                                                                     
+Autoencoder (per sample)             1.000  0.000   1.000  0.000  1.000  0.000  1.000  0.000  0.000  0.000
+Isolation Forest                     1.000  0.000   1.000  0.000  1.000  0.000  1.000  0.000  0.000  0.000
+Isolation Forest temporal            0.993  0.009   0.999  0.001  0.958  0.027  0.956  0.036  0.006  0.005
+Mahalanobis                          1.000  0.000   1.000  0.000  1.000  0.000  1.000  0.000  0.000  0.000
+Random Forest (supervised)           1.000  0.000   1.000  0.000  1.000  0.000  1.000  0.000  0.000  0.000
+Rule: |z| vibration                  0.999  0.001   1.000  0.000  0.993  0.008  0.986  0.016  0.000  0.000
+Window AE (w=10, LSTM-AE stand-in)   0.294  0.046   0.754  0.043  0.320  0.028  0.408  0.103  0.146  0.046
+Window AE, newest-step error (w=10)  1.000  0.000   1.000  0.000  0.996  0.007  0.993  0.014  0.000  0.000
+{2: 35, 3: 29, 4: 39, 5: 39}
+
+=== C. leave-one-machine-out (mean over 3 held-out machines) ===
+                                        ap        roc_auc            f1        recall           fpr       
+                                      mean    std    mean    std   mean    std   mean    std   mean    std
+model                                                                                                     
+Autoencoder (per sample)             1.000  0.000   1.000  0.000  1.000  0.000  1.000  0.000  0.000  0.000
+Isolation Forest                     1.000  0.000   1.000  0.000  1.000  0.000  1.000  0.000  0.000  0.000
+Isolation Forest temporal            0.997  0.005   0.999  0.001  0.973  0.016  0.971  0.050  0.003  0.003
+Mahalanobis                          1.000  0.000   1.000  0.000  1.000  0.000  1.000  0.000  0.000  0.000
+Random Forest (supervised)           1.000  0.000   1.000  0.000  1.000  0.000  1.000  0.000  0.000  0.000
+Rule: |z| vibration                  1.000  0.001   1.000  0.000  0.998  0.004  0.995  0.008  0.000  0.000
+Window AE (w=10, LSTM-AE stand-in)   0.274  0.013   0.761  0.019  0.326  0.019  0.469  0.104  0.173  0.039
+Window AE, newest-step error (w=10)  1.000  0.000   1.000  0.000  1.000  0.000  1.000  0.000  0.000  0.000
+
+=== D. feature signal ===
+       feature  ap_abs_z  auc_abs_z  auc_signed  rf_perm_importance_ap
+0    vibration     0.996      0.998       1.000                    0.0
+1     acoustic     0.969      0.991       0.999                    0.0
+2  temperature     0.994      0.999       1.000                    0.0
+3      current     0.982      0.996       1.000                    0.0
+4        IMF_1     0.493      0.676       0.789                    0.0
+5        IMF_2     0.448      0.670       0.516                    0.0
+6        IMF_3     0.120      0.523       0.479                    0.0

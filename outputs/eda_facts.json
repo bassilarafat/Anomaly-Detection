@@ -1,0 +1,170 @@
+{
+ "shape": [
+  1800,
+  11
+ ],
+ "fault_rate": 0.11222222222222222,
+ "faults": 202,
+ "per_machine_fault_rate": {
+  "M01": 0.115,
+  "M02": 0.0967,
+  "M03": 0.125
+ },
+ "effect": {
+  "vibration": {
+   "normal_mean": 0.7986520650813518,
+   "normal_sd": 0.04957089853261452,
+   "fault_mean": 1.196460396039604,
+   "shift_in_sd": 8.025037728467229,
+   "fault_sd_ratio": 1.6281253139010907,
+   "abs_ratio": 1.4980996711224068
+  },
+  "acoustic": {
+   "normal_mean": 0.600558197747184,
+   "normal_sd": 0.04943617028810849,
+   "fault_mean": 0.8976435643564356,
+   "shift_in_sd": 6.009473729009977,
+   "fault_sd_ratio": 1.5942854881005197,
+   "abs_ratio": 1.494682060329339
+  },
+  "temperature": {
+   "normal_mean": 64.95981852315394,
+   "normal_sd": 2.0465792966288716,
+   "fault_mean": 77.39856435643564,
+   "shift_in_sd": 6.077822566548396,
+   "fault_sd_ratio": 1.1734133454043663,
+   "abs_ratio": 1.1914836912428888
+  },
+  "current": {
+   "normal_mean": 11.98958698372966,
+   "normal_sd": 0.5057766041749892,
+   "fault_mean": 15.010495049504952,
+   "shift_in_sd": 5.972811001613895,
+   "fault_sd_ratio": 1.4628728771988497,
+   "abs_ratio": 1.2519609782951475
+  },
+  "IMF_1": {
+   "normal_mean": 0.1603272841051314,
+   "normal_sd": 0.047843526465755105,
+   "fault_mean": 0.23527227722772273,
+   "shift_in_sd": 1.5664604735237193,
+   "fault_sd_ratio": 1.5368802184361934,
+   "abs_ratio": 1.4674500259946253
+  },
+  "IMF_2": {
+   "normal_mean": -0.00034480600750938744,
+   "normal_sd": 0.06832669052887454,
+   "fault_mean": 0.0033712871287128717,
+   "shift_in_sd": 0.05438713784405899,
+   "fault_sd_ratio": 1.5157761619517596,
+   "abs_ratio": 1.5257510841047395
+  },
+  "IMF_3": {
+   "normal_mean": 0.0009856070087609504,
+   "normal_sd": 0.03592785393174793,
+   "fault_mean": -0.0017970297029702973,
+   "shift_in_sd": -0.07745067982678333,
+   "fault_sd_ratio": 1.0260766060644608,
+   "abs_ratio": 1.036020625302251
+  }
+ },
+ "normality_normal_rows": {
+  "vibration": {
+   "skew": 0.14586231265702312,
+   "excess_kurtosis": 0.01925875890485118
+  },
+  "acoustic": {
+   "skew": -0.07705834273233896,
+   "excess_kurtosis": 0.05814181250049
+  },
+  "temperature": {
+   "skew": -0.0820879528291555,
+   "excess_kurtosis": -0.09606773715420935
+  },
+  "current": {
+   "skew": -0.009732057837358898,
+   "excess_kurtosis": 0.07875926110522125
+  }
+ },
+ "sensor_corr_pooled_range": [
+  0.7605666631445296,
+  0.8082765312744398
+ ],
+ "sensor_corr_normal_only_range": [
+  -0.04108524898654997,
+  0.017318653194227027
+ ],
+ "fault_runs": {
+  "1": 166,
+  "2": 18
+ },
+ "lag1_autocorr": {
+  "vibration": -0.016373037252741737,
+  "acoustic": -0.006780116092047127,
+  "temperature": -0.026784909282858222,
+  "current": -0.035583967075565194,
+  "IMF_1": 0.017997263211679278
+ },
+ "lag1_autocorr_label": -0.03145446307303754,
+ "fault_rate_by_hour": {
+  "8": 0.122,
+  "9": 0.094,
+  "10": 0.094,
+  "11": 0.078,
+  "12": 0.139,
+  "13": 0.078,
+  "14": 0.122,
+  "15": 0.117,
+  "16": 0.172,
+  "17": 0.106
+ },
+ "IMF3_identical_across_machines": true,
+ "IMF2_identical_across_machines": false,
+ "IMF3_range": [
+  -0.05,
+  0.05
+ ],
+ "IMF3_period_guess": null,
+ "IMF3_dominant_cycles_per_600": 2,
+ "labels_independent_of_IMF3": 0.024380933802764113,
+ "iqr_outliers": {
+  "vibration": {
+   "outliers": 203,
+   "outliers_that_are_faults": 201
+  },
+  "acoustic": {
+   "outliers": 192,
+   "outliers_that_are_faults": 188
+  },
+  "temperature": {
+   "outliers": 205,
+   "outliers_that_are_faults": 201
+  },
+  "current": {
+   "outliers": 202,
+   "outliers_that_are_faults": 196
+  }
+ },
+ "class_overlap": {
+  "vibration": {
+   "normal_above_fault_min": 13,
+   "fault_below_normal_max": 1
+  },
+  "acoustic": {
+   "normal_above_fault_min": 47,
+   "fault_below_normal_max": 14
+  },
+  "temperature": {
+   "normal_above_fault_min": 1,
+   "fault_below_normal_max": 1
+  },
+  "current": {
+   "normal_above_fault_min": 48,
+   "fault_below_normal_max": 9
+  }
+ },
+ "faults_by_n_sensors_above_2sd": {
+  "3": 3,
+  "4": 199
+ }
+}

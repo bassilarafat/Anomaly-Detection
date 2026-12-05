@@ -1,0 +1,149 @@
+{
+ "whole_day": {
+  "tp": 202,
+  "fp": 3,
+  "fn": 0,
+  "tn": 1595,
+  "precision": 0.9854,
+  "recall": 1.0,
+  "f1": 0.9926,
+  "fpr": 0.0019
+ },
+ "test_split": {
+  "tp": 32,
+  "fp": 1,
+  "fn": 0,
+  "tn": 237,
+  "precision": 0.9697,
+  "recall": 1.0,
+  "f1": 0.9846,
+  "fpr": 0.0042
+ },
+ "latency_ms": {
+  "mean": 0.00990896388887879,
+  "p95": 0.012925000002894647,
+  "p99": 0.02208169002472004,
+  "max": 0.06129900000928501,
+  "model_only_mean": 0.005273278333454022
+ },
+ "parity_max_abs_diff": 0.0,
+ "cooldown": [
+  {
+   "cooldown_s": 0,
+   "alerts_recorded": 205,
+   "notifications_sent": 205,
+   "suppressed": 0
+  },
+  {
+   "cooldown_s": 60,
+   "alerts_recorded": 205,
+   "notifications_sent": 205,
+   "suppressed": 0
+  },
+  {
+   "cooldown_s": 300,
+   "alerts_recorded": 205,
+   "notifications_sent": 142,
+   "suppressed": 63
+  },
+  {
+   "cooldown_s": 900,
+   "alerts_recorded": 205,
+   "notifications_sent": 80,
+   "suppressed": 125
+  }
+ ],
+ "severity": {
+  "critical": 202,
+  "warning": 3
+ },
+ "sample_alerts": [
+  {
+   "device": "M01",
+   "ts": "2024-07-01 08:01:00",
+   "severity": "critical",
+   "summary": "vibration high (+12.0 SD from normal), score 15.67 vs threshold 4.30"
+  },
+  {
+   "device": "M03",
+   "ts": "2024-07-01 08:02:00",
+   "severity": "critical",
+   "summary": "temperature high (+6.3 SD from normal), score 10.78 vs threshold 4.30"
+  },
+  {
+   "device": "M01",
+   "ts": "2024-07-01 08:04:00",
+   "severity": "critical",
+   "summary": "vibration high (+9.6 SD from normal), score 13.39 vs threshold 4.30"
+  },
+  {
+   "device": "M03",
+   "ts": "2024-07-01 08:06:00",
+   "severity": "critical",
+   "summary": "vibration high (+8.6 SD from normal), score 13.76 vs threshold 4.30"
+  }
+ ],
+ "db_false_alarm_rate": [
+  {
+   "day": "2024-07-01",
+   "false_alarm_rate": 0.014634146341463415
+  }
+ ],
+ "db_hourly_top": [
+  {
+   "device_id": "M01",
+   "hour": "2024-07-01 12",
+   "predictions": 60,
+   "anomalies": 12,
+   "anomaly_pct": 20.0
+  },
+  {
+   "device_id": "M01",
+   "hour": "2024-07-01 16",
+   "predictions": 60,
+   "anomalies": 12,
+   "anomaly_pct": 20.0
+  },
+  {
+   "device_id": "M02",
+   "hour": "2024-07-01 16",
+   "predictions": 60,
+   "anomalies": 10,
+   "anomaly_pct": 16.67
+  }
+ ],
+ "db_counts": {
+  "devices": 3,
+  "readings": 1800,
+  "predictions": 1800,
+  "alerts": 205,
+  "alert_actions": 205
+ },
+ "model_latency": [
+  {
+   "model": "Mahalanobis",
+   "mean_ms": 0.0032866533326606864,
+   "p95_ms": 0.003227050008547394
+  },
+  {
+   "model": "Isolation Forest",
+   "mean_ms": 13.54126162333396,
+   "p95_ms": 15.524453799984888
+  },
+  {
+   "model": "One-Class SVM",
+   "mean_ms": 0.1216873399998993,
+   "p95_ms": 0.1539375500129836
+  },
+  {
+   "model": "Autoencoder (per sample)",
+   "mean_ms": 0.08095799333422822,
+   "p95_ms": 0.10782819999661797
+  },
+  {
+   "model": "Window AE (w=10, LSTM-AE stand-in)",
+   "mean_ms": 0.08591912999946771,
+   "p95_ms": 0.10835490000147274
+  }
+ ]
+}

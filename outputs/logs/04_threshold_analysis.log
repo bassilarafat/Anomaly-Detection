@@ -1,0 +1,12 @@
+Mahalanobis score ranges on val+test: normal max 3.81 | 99.9pct 3.77 | fault min 10.50 | fault 5pct 11.44 | fault median 13.77
+Normal-score check vs chi distribution (4 dof): empirical 99pct 3.63 vs theory 3.64 ; 95pct 3.07 vs 3.08
+val-tuned F1 threshold: 7.155
+   quantile  threshold  expected_false_alarms_per_machine_hour  false_alarms_per_10h_shift  real_fault_recall  single_sensor_3sd_recall  single_sensor_4sd_recall  single_sensor_5sd_recall  single_sensor_6sd_recall
+0    0.9900     3.6437                                  0.6000                       6.000                1.0                    0.4279                    0.7734                    0.9560                    0.9965
+1    0.9950     3.8549                                  0.3000                       3.000                1.0                    0.3401                    0.7030                    0.9324                    0.9930
+2    0.9990     4.2973                                  0.0600                       0.600                1.0                    0.1895                    0.5270                    0.8497                    0.9773
+3    0.9999     4.8490                                  0.0060                       0.060                1.0                    0.0727                    0.3064                    0.6764                    0.9229
+4    1.0000     5.3360                                  0.0006                       0.006                1.0                    0.0247                    0.1549                    0.4843                    0.8245
+q 0.99 thr 3.64 held-out normal false alarms: 2 of 469
+q 0.999 thr 4.3 held-out normal false alarms: 0 of 469
+q 0.9999 thr 4.85 held-out normal false alarms: 0 of 469

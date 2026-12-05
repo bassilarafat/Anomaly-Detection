@@ -1,0 +1,51 @@
+model,anomaly_type,events,detected,detection_rate,mean_delay_min,false_alarms_per_machine_hour
+Isolation Forest,Joint spike (as in dataset),13,13,1.0,0.0,0.6166666666666667
+Isolation Forest,Single-sensor spike,14,6,0.42857142857142855,0.6666666666666666,0.6166666666666667
+Isolation Forest,Gradual drift,14,13,0.9285714285714286,22.846153846153847,0.6166666666666667
+Isolation Forest,Stuck sensor,13,0,0.0,,0.6166666666666667
+Isolation Forest,Level shift,12,10,0.8333333333333334,9.9,0.6166666666666667
+Mahalanobis,Joint spike (as in dataset),13,13,1.0,0.0,0.6666666666666666
+Mahalanobis,Single-sensor spike,14,14,1.0,0.14285714285714285,0.6666666666666666
+Mahalanobis,Gradual drift,14,14,1.0,19.857142857142858,0.6666666666666666
+Mahalanobis,Stuck sensor,13,0,0.0,,0.6666666666666666
+Mahalanobis,Level shift,12,12,1.0,10.583333333333334,0.6666666666666666
+Autoencoder (per sample),Joint spike (as in dataset),13,13,1.0,0.0,0.225
+Autoencoder (per sample),Single-sensor spike,14,11,0.7857142857142857,0.2727272727272727,0.225
+Autoencoder (per sample),Gradual drift,14,11,0.7857142857142857,21.363636363636363,0.225
+Autoencoder (per sample),Stuck sensor,13,0,0.0,,0.225
+Autoencoder (per sample),Level shift,12,9,0.75,11.777777777777779,0.225
+Isolation Forest temporal,Joint spike (as in dataset),13,13,1.0,0.0,0.9499999999999998
+Isolation Forest temporal,Single-sensor spike,14,5,0.35714285714285715,0.2,0.9499999999999998
+Isolation Forest temporal,Gradual drift,14,11,0.7857142857142857,23.09090909090909,0.9499999999999998
+Isolation Forest temporal,Stuck sensor,13,0,0.0,,0.9499999999999998
+Isolation Forest temporal,Level shift,12,9,0.75,9.555555555555555,0.9499999999999998
+Mahalanobis temporal,Joint spike (as in dataset),13,13,1.0,0.0,2.091666666666667
+Mahalanobis temporal,Single-sensor spike,14,14,1.0,0.2857142857142857,2.091666666666667
+Mahalanobis temporal,Gradual drift,14,14,1.0,23.5,2.091666666666667
+Mahalanobis temporal,Stuck sensor,13,0,0.0,,2.091666666666667
+Mahalanobis temporal,Level shift,12,11,0.9166666666666666,9.181818181818182,2.091666666666667
+"Window AE (w=10, LSTM-AE stand-in)",Joint spike (as in dataset),13,13,1.0,0.0,12.416666666666666
+"Window AE (w=10, LSTM-AE stand-in)",Single-sensor spike,14,12,0.8571428571428571,0.16666666666666666,12.416666666666666
+"Window AE (w=10, LSTM-AE stand-in)",Gradual drift,14,14,1.0,10.857142857142858,12.416666666666666
+"Window AE (w=10, LSTM-AE stand-in)",Stuck sensor,13,4,0.3076923076923077,2.25,12.416666666666666
+"Window AE (w=10, LSTM-AE stand-in)",Level shift,12,12,1.0,2.0833333333333335,12.416666666666666
+"Window AE, newest-step error (w=10)",Joint spike (as in dataset),13,13,1.0,0.0,0.8833333333333333
+"Window AE, newest-step error (w=10)",Single-sensor spike,14,13,0.9285714285714286,0.3076923076923077,0.8833333333333333
+"Window AE, newest-step error (w=10)",Gradual drift,14,14,1.0,21.5,0.8833333333333333
+"Window AE, newest-step error (w=10)",Stuck sensor,13,0,0.0,,0.8833333333333333
+"Window AE, newest-step error (w=10)",Level shift,12,11,0.9166666666666666,8.181818181818182,0.8833333333333333
+Slow-change monitor (CUSUM + stuck),Joint spike (as in dataset),13,3,0.23076923076923078,1.0,0.21666666666666667
+Slow-change monitor (CUSUM + stuck),Single-sensor spike,14,0,0.0,,0.21666666666666667
+Slow-change monitor (CUSUM + stuck),Gradual drift,14,14,1.0,18.785714285714285,0.21666666666666667
+Slow-change monitor (CUSUM + stuck),Stuck sensor,13,13,1.0,7.461538461538462,0.21666666666666667
+Slow-change monitor (CUSUM + stuck),Level shift,12,12,1.0,6.916666666666667,0.21666666666666667
+Hybrid: Isolation Forest + monitor,Joint spike (as in dataset),13,13,1.0,0.0,0.8000000000000002
+Hybrid: Isolation Forest + monitor,Single-sensor spike,14,6,0.42857142857142855,0.6666666666666666,0.8000000000000002
+Hybrid: Isolation Forest + monitor,Gradual drift,14,14,1.0,17.0,0.8000000000000002
+Hybrid: Isolation Forest + monitor,Stuck sensor,13,13,1.0,7.461538461538462,0.8000000000000002
+Hybrid: Isolation Forest + monitor,Level shift,12,12,1.0,5.666666666666667,0.8000000000000002
+Hybrid: Mahalanobis + monitor,Joint spike (as in dataset),13,13,1.0,0.0,0.8333333333333334
+Hybrid: Mahalanobis + monitor,Single-sensor spike,14,14,1.0,0.14285714285714285,0.8333333333333334
+Hybrid: Mahalanobis + monitor,Gradual drift,14,14,1.0,16.071428571428573,0.8333333333333334
+Hybrid: Mahalanobis + monitor,Stuck sensor,13,13,1.0,7.461538461538462,0.8333333333333334
+Hybrid: Mahalanobis + monitor,Level shift,12,12,1.0,5.5,0.8333333333333334
